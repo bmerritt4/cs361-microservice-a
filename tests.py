@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """
 Test Program for Schedule Conflict Microservice
 Demonstrates how to request and receive data from the microservice
@@ -19,7 +18,7 @@ def test_microservice():
     print("=" * 60)
     
     # Test Case 1: No Conflicts - Should suggest time slots
-    print("\n📅 TEST 1: No Conflicts (Empty Schedule)")
+    print("\nTEST 1: No Conflicts (Empty Schedule)")
     print("-" * 40)
     
     test_data_1 = {
@@ -43,15 +42,15 @@ def test_microservice():
         
         result = response.json()
         if not result['conflicts']:
-            print("✅ SUCCESS: No conflicts detected, time slots suggested")
+            print("SUCCESS: No conflicts detected, time slots suggested")
         else:
-            print("❌ UNEXPECTED: Conflicts found in empty schedule")
+            print("UNEXPECTED: Conflicts found in empty schedule")
             
     except Exception as e:
-        print(f"❌ ERROR: {e}")
+        print(f"ERROR: {e}")
     
     # Test Case 2: Conflict Detection
-    print("\n\n⚠️  TEST 2: Conflict Detection")
+    print("\n\nTEST 2: Conflict Detection")
     print("-" * 40)
     
     test_data_2 = {
@@ -81,16 +80,16 @@ def test_microservice():
         
         result = response.json()
         if result['conflicts']:
-            print("✅ SUCCESS: Conflict correctly detected")
+            print("SUCCESS: Conflict correctly detected")
             print(f"   Overlapping with: {result['overlapping_events'][0]['event_name']}")
         else:
-            print("❌ UNEXPECTED: No conflict detected when there should be one")
+            print("UNEXPECTED: No conflict detected when there should be one")
             
     except Exception as e:
-        print(f"❌ ERROR: {e}")
+        print(f"ERROR: {e}")
     
     # Test Case 3: Recurring Events
-    print("\n\n🔄 TEST 3: Recurring Event Conflict")
+    print("\n\nTEST 3: Recurring Event Conflict")
     print("-" * 40)
     
     test_data_3 = {
@@ -121,13 +120,13 @@ def test_microservice():
         
         result = response.json()
         if result['conflicts']:
-            print("✅ SUCCESS: Recurring event conflict correctly detected")
+            print("SUCCESS: Recurring event conflict correctly detected")
             print(f"   Conflicts with recurring: {result['overlapping_events'][0]['event_name']}")
         else:
-            print("❌ UNEXPECTED: Recurring event conflict not detected")
+            print("UNEXPECTED: Recurring event conflict not detected")
             
     except Exception as e:
-        print(f"❌ ERROR: {e}")
+        print(f"ERROR: {e}")
     
     print("\n" + "=" * 60)
     print("TEST PROGRAM COMPLETED")
